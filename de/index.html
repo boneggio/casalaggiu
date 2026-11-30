@@ -313,6 +313,8 @@ textarea{min-height:76px;resize:vertical}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
 .tabs button{border:1px solid var(--line);background:var(--surface);padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#guida .tabs{gap:8px;margin-bottom:14px}#guida .tabs button{padding:11px 22px;font-size:16px;border-width:2px}
+.gplinks.gtop{margin:0 0 22px}.gplinks.gtop a{border:2px solid var(--sun);font-size:15px;padding:9px 16px}.gplinks.gtop a.on{background:var(--sun);color:#1b1404}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:8px;align-content:start}
 .card .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -580,9 +582,9 @@ label.chk{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14p
       <p class="lead" data-i="guide_sub">Die schönsten Strände beider Küsten, Orte und Spezialitäten, mit Entfernung und Fahrzeit vom Haus.</p>
     </div>
     <div class="tabs" role="tablist" id="gtabs"></div>
+    <div class="gplinks gtop" data-gp="beach,town,food"><a href="/de/salento-straende/">Strände im Salento →</a><a href="/de/salento-orte-kueche/">Orte und Küche →</a><a href="/de/salento-kueche/">Salentinische Küche →</a></div>
     <div class="cards" id="gcards"></div>
-    <div class="gplinks" data-gp="beach,town,food"><a href="/de/salento-straende/">Strände im Salento →</a><a href="/de/salento-orte-kueche/">Orte und Küche →</a><a href="/de/salento-kueche/">Salentinische Küche →</a></div>
-    <p class="note gdesc">Die schönsten Strände des Salento an beiden Küsten, mit Entfernung und Fahrzeit ab Cutrofiano: Porto Selvaggio, Punta Prosciutto, Torre dell'Orso, Baia dei Turchi, Grotta della Poesia und viele mehr. Was man im Salento ab Cutrofiano sehen sollte: Lecce, Otranto, Gallipoli, Galatina, die Grecìa Salentina, Santa Maria di Leuca. Und was man probieren sollte: Pasticciotto, Rustico, Frisa, Pittule, Ciceri e tria, Negroamaro und Primitivo. Was man im Salento isst: Pasticciotto, Rustico, Puccia, Frisa, Pittule, Ciceri e tria, Sagne 'ncannulate, Oktopus aus dem Tontopf. Wo man sie probiert und der Kalender der Sagre, nahe Cutrofiano.</p>
+    <p class="note gdesc" data-gp="beach,town,food">Die schönsten Strände des Salento an beiden Küsten, mit Entfernung und Fahrzeit ab Cutrofiano: Porto Selvaggio, Punta Prosciutto, Torre dell'Orso, Baia dei Turchi, Grotta della Poesia und viele mehr. Was man im Salento ab Cutrofiano sehen sollte: Lecce, Otranto, Gallipoli, Galatina, die Grecìa Salentina, Santa Maria di Leuca. Und was man probieren sollte: Pasticciotto, Rustico, Frisa, Pittule, Ciceri e tria, Negroamaro und Primitivo. Was man im Salento isst: Pasticciotto, Rustico, Puccia, Frisa, Pittule, Ciceri e tria, Sagne 'ncannulate, Oktopus aus dem Tontopf. Wo man sie probiert und der Kalender der Sagre, nahe Cutrofiano.</p>
   </div>
 </section>
 
@@ -1128,6 +1130,7 @@ function linkOf(lk){
 function renderGuide(){
   const tabs=$("gtabs");tabs.innerHTML="";
   [["beach","tab_beach"],["town","tab_town"],["food","tab_food"]].forEach(([k,lab])=>{const b=el("button",{type:"button",role:"tab","aria-selected":String(k===gtab),text:t(lab)});b.onclick=()=>{gtab=k;renderGuide()};tabs.append(b)});
+  document.querySelectorAll(".gplinks.gtop a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===gpUrl(gtab,lang)));
   const c=$("gcards");c.innerHTML="";
   let items=GUIDE[gtab];
   if(gtab==="food")items.forEach(i=>c.append(card({...i,km:0,noKm:true},el("span",{class:"chip land",text:t("tab_food")}))));
