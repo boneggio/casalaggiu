@@ -25,7 +25,7 @@ const a = INDEX.indexOf("const CONFIG="), b = INDEX.indexOf("\nlet lang=");
 if (a < 0 || b < 0) throw new Error("index.html: blocco dati non trovato");
 if (!INDEX.includes("const META=")) { console.log("index.html senza META: pagine non generate"); process.exit(0); }
 const ctx = {}; vm.createContext(ctx);
-vm.runInContext(INDEX.slice(a, b) + ";this.D={T,GUIDE,EVENTS,NIGHT,META,GP,GPT,SEA_T,AIR_T,LANGS,PLACES,ITM,GPD:typeof GPD===\"undefined\"?null:GPD}", ctx);
+vm.runInContext(INDEX.slice(a, b) + ";this.D={T,GUIDE,EVENTS,NIGHT,META,GP,GPT,SEA_T,AIR_T,LANGS,PLACES,ITM,GPD:typeof GPD===\"undefined\"?null:GPD,EVX:typeof EVX===\"undefined\"?null:EVX,SERAN:typeof SERAN===\"undefined\"?null:SERAN,SERAL:typeof SERAL===\"undefined\"?null:SERAL}", ctx);
 const { T, GUIDE, NIGHT, META, GP, GPT, SEA_T, AIR_T, LANGS, PLACES, ITM } = ctx.D;
 const EVENTS = [...ctx.D.EVENTS].sort((a, b) => (a.o || 13) - (b.o || 13)); // in ordine di calendario
 const LS = LANGS.map(x => x[0]);
@@ -68,6 +68,12 @@ function prefill(h, l, D, PG) {
     const d = K.length > 1 && m.includes("gdesc") ? `\n    <p class="note gdesc">${K.map(k => esc((PG.pages[k][l] || PG.pages[k].it).desc)).join(" ")}</p>` : "";
     return a + d;
   });
+  // home: rimandi a Eventi e serate, sagre e pagine «La sera a…» nella lingua giusta
+  if (D.EVX) {
+    head = head.replace(/(<p class="evnext" id="ev_next">)[^<]*(<\/p>)/, (m, o, c) => o + esc(D.EVX.next[l]) + c);
+    head = head.replace(/(<div class="gplinks gbig gmore" data-ev="1">)[\s\S]*?<\/div>/, (m, o) => o + `<a href="${gu("events")}"><b>${esc(GP.events[l][1])} →</b><span>${esc(D.EVX.all[l])}</span></a><a href="${gu("food")}#sagre"><b>${esc(D.EVX.sag_t[l])} →</b><span>${esc(D.EVX.sag_d[l])}</span></a></div>`);
+  }
+  if (D.SERAN) head = head.replace(/(<div class="gplinks gbig gsera" data-sera="1">)[\s\S]*?<\/div>/, (m, o) => o + Object.entries(D.SERAN).map(([k, v]) => `<a href="${gu("events")}${k}/"><b>${esc(D.SERAL[l].replace("{n}", v))} →</b></a>`).join("") + `</div>`);
   // testo descrittivo delle guide quando non sta subito dopo i pulsanti (data-gp sul paragrafo)
   head = head.replace(/<p class="note gdesc" data-gp="([a-z,]+)">[\s\S]*?<\/p>/g, (m, ks) => `<p class="note gdesc" data-gp="${ks}">` + ks.split(",").map(k => esc((PG.pages[k][l] || PG.pages[k].it).desc)).join(" ") + `</p>`);
   head = head.replace(/<h3 id="gp_h">[^<]*<\/h3><ul id="gp_foot">[\s\S]*?<\/ul>/, `<h3 id="gp_h">${esc(GPT[l])}</h3><ul id="gp_foot">` + Object.keys(GP).map(k => `<li><a href="${gu(k)}">${esc(GP[k][l][1])}</a></li>`).join("") + `</ul>`);
