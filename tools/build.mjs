@@ -61,12 +61,14 @@ function prefill(h, l, D, PG) {
   const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const LP = c => c === "it" ? "/" : "/" + c + "/", gu = k => LP(l) + GP[k][l][0] + "/";
   const cut = h.indexOf("const CONFIG="); let head = h.slice(0, cut); const rest = h.slice(cut);
-  head = head.replace(/<div class="gplinks" data-gp="([a-z,]+)">[\s\S]*?<\/div>(\s*<p class="note gdesc">[\s\S]*?<\/p>)?/g, (m, ks) => {
+  head = head.replace(/<div class="gplinks(?: gtop)?" data-gp="([a-z,]+)">[\s\S]*?<\/div>(\s*<p class="note gdesc">[\s\S]*?<\/p>)?/g, (m, ks) => {
     const K = ks.split(",");
-    const a = `<div class="gplinks" data-gp="${ks}">` + K.map(k => `<a href="${gu(k)}">${esc(GP[k][l][1])} →</a>`).join("") + `</div>`;
-    const d = K.length > 1 ? `\n    <p class="note gdesc">${K.map(k => esc((PG.pages[k][l] || PG.pages[k].it).desc)).join(" ")}</p>` : "";
+    const a = m.slice(0, m.indexOf(">") + 1) + K.map(k => `<a href="${gu(k)}">${esc(GP[k][l][1])} →</a>`).join("") + `</div>`;
+    const d = K.length > 1 && m.includes("gdesc") ? `\n    <p class="note gdesc">${K.map(k => esc((PG.pages[k][l] || PG.pages[k].it).desc)).join(" ")}</p>` : "";
     return a + d;
   });
+  // testo descrittivo delle guide quando non sta subito dopo i pulsanti (data-gp sul paragrafo)
+  head = head.replace(/<p class="note gdesc" data-gp="([a-z,]+)">[\s\S]*?<\/p>/g, (m, ks) => `<p class="note gdesc" data-gp="${ks}">` + ks.split(",").map(k => esc((PG.pages[k][l] || PG.pages[k].it).desc)).join(" ") + `</p>`);
   head = head.replace(/<h3 id="gp_h">[^<]*<\/h3><ul id="gp_foot">[\s\S]*?<\/ul>/, `<h3 id="gp_h">${esc(GPT[l])}</h3><ul id="gp_foot">` + Object.keys(GP).map(k => `<li><a href="${gu(k)}">${esc(GP[k][l][1])}</a></li>`).join("") + `</ul>`);
   head = head.replace(/(<div class="langs" id="langs" role="group" aria-label="Language">)[\s\S]*?(<\/div>)/, (m, o, c) => o + LANGS.map(([c2, lab]) => `<a href="${LP(c2)}" hreflang="${c2}" lang="${c2}" aria-current="${c2 === l}">${esc(lab)}</a>`).join("") + c);
   return head + rest;
