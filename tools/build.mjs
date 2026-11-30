@@ -45,6 +45,8 @@ const spByG = (n) => SP.B.find((b) => b.g === n);
 // pagine «la sera» (tools/sera.json): zone, locali, cosa fare ed eventi di una località
 let SE = { L: {}, S: [] }; try { SE = JSON.parse(rd("tools/sera.json")); } catch (e) { /* nessuna pagina sera */ }
 const seraBy = (slug) => SE.S.find((x) => x.slug === slug);
+// cucina salentina (tools/cucina.json): piatti tipici, dove assaggiarli, locali storici
+let CU = { L: {}, D: [] }; try { CU = JSON.parse(rd("tools/cucina.json")); } catch (e) { /* nessuna pagina cucina */ }
 const seraPath = (s, l) => `${l === "it" ? "/" : `/${l}/`}${GP.events[l][0]}/${s.slug}/`;
 
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -185,7 +187,20 @@ function body(k, l) {
   }
   if (k === "town") {
     return `<h2>${esc(tt(l, "tab_town"))}</h2><div class="cards">${byKm(GUIDE.town).map(i => card(l, i)).join("")}</div>`
-      + `<h2>${esc(tt(l, "tab_food"))}</h2><div class="cards">${GUIDE.food.map(i => card(l, { ...i, km: undefined, noKm: true }, `<span class="chip land">${esc(tt(l, "tab_food"))}</span>`)).join("")}</div>`;
+      + `<h2>${esc(tt(l, "tab_food"))}</h2><div class="cards">${GUIDE.food.map(i => card(l, { ...i, km: undefined, noKm: true }, `<span class="chip land">${esc(tt(l, "tab_food"))}</span>`)).join("")}</div>`
+      + (GP.food ? `<p style="margin-top:18px"><a class="btn sun" href="${gpPath("food", l)}">${esc(GP.food[l][1])} →</a></p>` : "");
+  }
+  if (k === "food") {
+    const U = CU.L[l], gm = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+    const dish = (d) => `<article class="card dish" id="${d.id}"><div class="row"><span class="chip land">${esc(tt(l, "tab_food"))}</span></div><h3>${esc(d.n)}</h3><p>${esc(loc(d.t, l))}</p>`
+      + `<p class="wh"><b>${esc(U.when)}:</b> ${esc(loc(d.w, l))}</p>`
+      + `<p class="wh"><b>${esc(U.where)}:</b> ${d.towns.map((t) => `<a href="${gm(d.q + " " + t)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")} · <a href="${gm(d.q)}" target="_blank" rel="noopener">${esc(U.near)} ↗</a></p>`
+      + (d.v.length ? `<p class="wh"><b>${esc(U.hist)}:</b> ${d.v.map(([n, t, k]) => `<a href="${gm(n + " " + t)}" target="_blank" rel="noopener">${esc(n)}</a> <span class="tp">(${esc(t)}, ${esc(U.tipo[k] || k)})</span>`).join(" · ")}</p>` : "") + `</article>`;
+    const SG = EVENTS.filter((e) => e.s);
+    return `<nav class="gp" aria-label="${esc(U.toc)}" style="margin-top:8px">${CU.D.map((d) => `<a href="#${d.id}">${esc(d.n)}</a>`).join("")}</nav>`
+      + `<h2>${esc(U.dishes)}</h2><div class="cards">${CU.D.map(dish).join("")}</div><p class="note">${esc(U.note)}</p>`
+      + `<h2 id="sagre">${esc(U.sagre)}</h2><p class="note">${esc(U.sagre_sub)}</p><div class="cards">${SG.map((i) => card(l, { ...i, c: "land" }, `<span class="when">${esc(loc(i.w, l))}</span>`)).join("")}</div>`
+      + `<p style="margin-top:18px"><a class="btn ghost" href="${gpPath("events", l)}">${esc(U.all_ev)} →</a></p>`;
   }
   if (k === "events") {
     return `<h2>${esc(tt(l, "ev_title"))}</h2><p class="note">${esc(tt(l, "ev_sub"))}</p><div class="cards">${EVENTS.map(i => card(l, { ...i, c: "land" }, `<span class="when">${esc(loc(i.w, l))}</span>`)).join("")}</div>`
@@ -199,7 +214,7 @@ function page(k, l) {
   const P = PG.pages[k][l], C = PG.common[l], url = SITE + gpPath(k, l);
   const alt = LS.map(x => `<link rel="alternate" hreflang="${x}" href="${SITE}${gpPath(k, x)}">`).join("\n")
     + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${gpPath(k, "it")}">`;
-  const items = k === "beach" ? allBeach() : k === "town" ? GUIDE.town : k === "events" ? EVENTS : [];
+  const items = k === "beach" ? allBeach() : k === "town" ? GUIDE.town : k === "events" ? EVENTS : k === "food" ? CU.D : [];
   const ld = [{
     "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Casalaggiù", item: SITE + home(l) },
@@ -232,7 +247,7 @@ ${alt}
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<style>${CSS}</style>
+<style>${CSS}.dish{scroll-margin-top:80px}.dish .wh{margin:8px 0 0;font-size:15px}.dish .tp{color:var(--muted);font-size:14px}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">${brand.replace('href="#top"', `href="${home(l)}"`)}<nav class="langs" aria-label="Language">${langs}</nav></div></header>
@@ -317,7 +332,7 @@ ${F ? `<figure class="ph"><img src="${esc(F.u)}" alt="${esc(name)}" width="${F.w
 <div class="intro">${G.d ? `<p>${esc(loc(G.d, l))}</p>` : ""}<p>${esc(b.t[l])}</p></div>
 <table class="facts" style="margin-top:22px"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join("")}</tbody></table>
 ${cams.length || camLinks.length ? `<h2>${esc(S.cam)} <small style="font-size:.55em;font-weight:400;color:var(--muted)">(${esc({ it: "le più vicine", en: "the nearest", de: "die nächsten", nl: "de dichtstbijzijnde", es: "las más cercanas", fr: "les plus proches" }[l])})</small></h2><div class="cams">${camLinks.map((c) => `<a class="cam camlk" href="${esc(c.u)}" target="_blank" rel="noopener"><b>${esc(c.n)}</b><span>${esc({ it: "webcam dal vivo su", en: "live webcam on", de: "Live-Webcam auf", nl: "live webcam op", es: "webcam en directo en", fr: "webcam en direct sur" }[l])} ${esc(new URL(c.u).hostname.replace(/^www\./, ""))} ↗</span></a>`).join("")}${cams.map(([c, id]) => `<a class="cam" href="${esc(c.u)}" target="_blank" rel="noopener"><img src="https://embed.skylinewebcams.com/img/${id}.jpg" data-cam="${id}" alt="Webcam ${esc(c.n)}" width="450" height="264" loading="lazy"><span>${esc(c.n)} · ${esc({ it: "immagine dal vivo", en: "live image", de: "Live-Bild", nl: "live beeld", es: "imagen en directo", fr: "image en direct" }[l])} · SkylineWebcams ↗</span></a>`).join("")}</div><script>setInterval(()=>document.querySelectorAll("img[data-cam]").forEach(i=>i.src="https://embed.skylinewebcams.com/img/"+i.dataset.cam+".jpg?t="+Date.now()),120000)</script>` : ""}
-<p style="margin-top:16px"><a class="btn ghost" href="${maps}" target="_blank" rel="noopener">${esc(S.map)} ↗</a><a class="btn ghost" href="https://www.google.com/search?udm=2&q=${encodeURIComponent(name + " Salento spiaggia")}" target="_blank" rel="noopener">${esc({ it: "Foto da Google", en: "Photos from Google", de: "Fotos von Google", nl: "Foto's van Google", es: "Fotos de Google", fr: "Photos de Google" }[l])} ↗</a></p>
+<p style="margin-top:16px"><a class="btn ghost" href="${maps}" target="_blank" rel="noopener">${esc(S.map)} ↗</a><a class="btn ghost" href="https://www.google.com/search?udm=2&q=${encodeURIComponent(name + " Salento spiaggia")}" target="_blank" rel="noopener">${esc({ it: "Foto da Google", en: "Photos from Google", de: "Fotos von Google", nl: "Foto's van Google", es: "Fotos de Google", fr: "Photos de Google" }[l])} ↗</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent({ it: "ristoranti vicino a ", en: "restaurants near ", de: "Restaurants in der Nähe von ", nl: "restaurants bij ", es: "restaurantes cerca de ", fr: "restaurants près de " }[l] + name + ", Lecce")}" target="_blank" rel="noopener">${esc({ it: "Dove mangiare vicino", en: "Where to eat nearby", de: "Essen in der Nähe", nl: "Eten in de buurt", es: "Dónde comer cerca", fr: "Où manger à côté" }[l])} ↗</a>${GP.food ? `<a class="btn ghost" href="${gpPath("food", l)}">${esc(GP.food[l][1])} →</a>` : ""}</p>
 <p class="note">${esc(S.info)}</p>
 <div class="mo" id="mo" data-l="${l}" data-c="${I.c}" data-n="${esc(name)}" aria-live="polite"></div><script src="/js/mare.js" defer></script>
 <section class="cta"><img src="/img/21-panorama-terrazza.webp" alt="Casalaggiù · Cutrofiano" loading="lazy" width="1200" height="800"><div><h2>${esc(C.cta_t)}</h2><p>${esc(C.cta_x)}</p><a class="btn sun" href="${home(l)}#prenota">${esc(C.cta_b)}</a><a class="btn ghost" href="${home(l)}#casa">${esc(C.cta_h)}</a></div></section>
