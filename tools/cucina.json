@@ -1,0 +1,626 @@
+{
+ "_nota": "Cucina salentina: piatti (D) e testi (L). Pagina generata da tools/build.mjs (chiave GP.food). Le sagre sono in index.html, EVENTS con s:1 o s:2.",
+ "L": {
+  "it": {
+   "dishes": "Piatti e prodotti tipici",
+   "when": "Quando",
+   "where": "Dove assaggiarlo",
+   "near": "Cerca vicino a te",
+   "hist": "Locali storici",
+   "tipo": {
+    "pas": "pasticceria",
+    "caf": "caffè storico",
+    "gel": "gelateria e pasticceria",
+    "tra": "trattoria"
+   },
+   "note": "Locali citati dalle guide gastronomiche (Gambero Rosso, 2023) e controllati a novembre 2026. Orari e aperture cambiano: verifica prima di andare.",
+   "sagre": "Le sagre del cibo",
+   "sagre_sub": "Da maggio a dicembre i paesi festeggiano un piatto. Le date cambiano ogni anno: controlla sempre il programma del Comune.",
+   "all_ev": "Tutti gli eventi e le feste",
+   "toc": "Vai al piatto"
+  },
+  "en": {
+   "dishes": "Typical dishes and products",
+   "when": "When",
+   "where": "Where to try it",
+   "near": "Search near you",
+   "hist": "Historic places",
+   "tipo": {
+    "pas": "pastry shop",
+    "caf": "historic café",
+    "gel": "ice-cream and pastry shop",
+    "tra": "trattoria"
+   },
+   "note": "Places named by food guides (Gambero Rosso, 2023) and checked in November 2026. Opening hours change: check before you go.",
+   "sagre": "Food festivals (sagre)",
+   "sagre_sub": "From May to December, villages celebrate a dish. Dates change every year: always check the town's programme.",
+   "all_ev": "All events and feasts",
+   "toc": "Jump to a dish"
+  },
+  "de": {
+   "dishes": "Typische Gerichte und Produkte",
+   "when": "Wann",
+   "where": "Wo probieren",
+   "near": "In deiner Nähe suchen",
+   "hist": "Traditionslokale",
+   "tipo": {
+    "pas": "Konditorei",
+    "caf": "historisches Café",
+    "gel": "Eisdiele und Konditorei",
+    "tra": "Trattoria"
+   },
+   "note": "Lokale aus Gastroführern (Gambero Rosso, 2023), geprüft im November 2026. Öffnungszeiten ändern sich: vorher nachsehen.",
+   "sagre": "Essensfeste (Sagre)",
+   "sagre_sub": "Von Mai bis Dezember feiern die Dörfer ein Gericht. Die Termine ändern sich jedes Jahr: immer das Programm der Gemeinde prüfen.",
+   "all_ev": "Alle Veranstaltungen und Feste",
+   "toc": "Zum Gericht"
+  },
+  "nl": {
+   "dishes": "Typische gerechten en producten",
+   "when": "Wanneer",
+   "where": "Waar proeven",
+   "near": "Zoek in de buurt",
+   "hist": "Historische adresjes",
+   "tipo": {
+    "pas": "banketbakkerij",
+    "caf": "historisch café",
+    "gel": "ijssalon en banketbakkerij",
+    "tra": "trattoria"
+   },
+   "note": "Adressen uit culinaire gidsen (Gambero Rosso, 2023), gecontroleerd in november 2026. Openingstijden veranderen: kijk het vooraf na.",
+   "sagre": "Eetfeesten (sagre)",
+   "sagre_sub": "Van mei tot december viert elk dorp een gerecht. De data veranderen elk jaar: kijk altijd het programma van de gemeente na.",
+   "all_ev": "Alle evenementen en feesten",
+   "toc": "Naar het gerecht"
+  },
+  "es": {
+   "dishes": "Platos y productos típicos",
+   "when": "Cuándo",
+   "where": "Dónde probarlo",
+   "near": "Buscar cerca de ti",
+   "hist": "Locales históricos",
+   "tipo": {
+    "pas": "pastelería",
+    "caf": "café histórico",
+    "gel": "heladería y pastelería",
+    "tra": "trattoria"
+   },
+   "note": "Locales citados por guías gastronómicas (Gambero Rosso, 2023) y revisados en noviembre de 2026. Los horarios cambian: compruébalo antes de ir.",
+   "sagre": "Fiestas gastronómicas (sagre)",
+   "sagre_sub": "De mayo a diciembre los pueblos celebran un plato. Las fechas cambian cada año: consulta siempre el programa del municipio.",
+   "all_ev": "Todos los eventos y fiestas",
+   "toc": "Ir al plato"
+  },
+  "fr": {
+   "dishes": "Plats et produits typiques",
+   "when": "Quand",
+   "where": "Où le goûter",
+   "near": "Chercher près de vous",
+   "hist": "Adresses historiques",
+   "tipo": {
+    "pas": "pâtisserie",
+    "caf": "café historique",
+    "gel": "glacier et pâtisserie",
+    "tra": "trattoria"
+   },
+   "note": "Adresses citées par les guides gastronomiques (Gambero Rosso, 2023) et vérifiées en novembre 2026. Les horaires changent : vérifiez avant d'y aller.",
+   "sagre": "Fêtes gourmandes (sagre)",
+   "sagre_sub": "De mai à décembre, chaque village fête un plat. Les dates changent chaque année : consultez toujours le programme de la commune.",
+   "all_ev": "Tous les événements et fêtes",
+   "toc": "Aller au plat"
+  }
+ },
+ "D": [
+  {
+   "id": "pasticciotto",
+   "n": "Pasticciotto",
+   "q": "pasticceria",
+   "towns": [
+    "Galatina",
+    "Lecce",
+    "Cutrofiano"
+   ],
+   "v": [
+    [
+     "Pasticceria Ascalone",
+     "Galatina",
+     "pas"
+    ],
+    [
+     "Eros Bar Pasticceria",
+     "Galatina",
+     "pas"
+    ],
+    [
+     "Caffè Alvino",
+     "Lecce",
+     "caf"
+    ],
+    [
+     "Pasticceria Natale",
+     "Lecce",
+     "pas"
+    ],
+    [
+     "Dolce Arte",
+     "Cutrofiano",
+     "gel"
+    ]
+   ],
+   "t": {
+    "it": "Pasta frolla e crema pasticcera, a volte con amarena. Galatina ne rivendica l'invenzione, alla pasticceria Ascalone.",
+    "en": "Shortcrust pastry filled with custard, sometimes with black cherry. Galatina claims to have invented it, at the Ascalone pastry shop.",
+    "de": "Mürbeteig mit Vanillecreme, manchmal mit Sauerkirsche. Galatina sieht sich als Heimat, in der Pasticceria Ascalone.",
+    "nl": "Zanddeeg met banketbakkersroom, soms met kers. Galatina claimt de uitvinding, bij banketbakkerij Ascalone.",
+    "es": "Masa quebrada y crema pastelera, a veces con guinda. Galatina reivindica su invención, en la pastelería Ascalone.",
+    "fr": "Pâte sablée et crème pâtissière, parfois avec griotte. Galatina en revendique l'invention, à la pâtisserie Ascalone."
+   },
+   "w": {
+    "it": "A colazione, ancora tiepido",
+    "en": "At breakfast, still warm",
+    "de": "Zum Frühstück, noch lauwarm",
+    "nl": "Bij het ontbijt, nog lauw",
+    "es": "En el desayuno, aún tibio",
+    "fr": "Au petit-déjeuner, encore tiède"
+   }
+  },
+  {
+   "id": "rustico",
+   "n": "Rustico leccese",
+   "q": "rosticceria rustico leccese",
+   "towns": [
+    "Lecce"
+   ],
+   "v": [
+    [
+     "Caffè Alvino",
+     "Lecce",
+     "caf"
+    ]
+   ],
+   "t": {
+    "it": "Due dischi di sfoglia ripieni di besciamella, mozzarella, pomodoro e pepe.",
+    "en": "Two discs of puff pastry filled with béchamel, mozzarella, tomato and pepper.",
+    "de": "Zwei Blätterteigscheiben mit Béchamel, Mozzarella, Tomate und Pfeffer.",
+    "nl": "Twee schijven bladerdeeg gevuld met bechamel, mozzarella, tomaat en peper.",
+    "es": "Dos discos de hojaldre rellenos de bechamel, mozzarella, tomate y pimienta.",
+    "fr": "Deux disques de pâte feuilletée garnis de béchamel, mozzarella, tomate et poivre."
+   },
+   "w": {
+    "it": "A metà mattina, caldo",
+    "en": "Mid-morning, hot",
+    "de": "Am Vormittag, warm",
+    "nl": "Halverwege de ochtend, warm",
+    "es": "A media mañana, caliente",
+    "fr": "En milieu de matinée, chaud"
+   }
+  },
+  {
+   "id": "puccia",
+   "n": "Puccia e uliata",
+   "q": "puccia",
+   "towns": [
+    "Lecce",
+    "Ugento",
+    "Caprarica di Lecce"
+   ],
+   "v": [],
+   "t": {
+    "it": "Pane rotondo e morbido del forno a legna, farcito con salumi, verdure o tonno. La «uliata» ha le olive nere nell'impasto.",
+    "en": "A soft round wood-oven bread filled with cured meats, vegetables or tuna. The «uliata» has black olives in the dough.",
+    "de": "Weiches rundes Brot aus dem Holzofen, belegt mit Wurst, Gemüse oder Thunfisch. Die «Uliata» hat schwarze Oliven im Teig.",
+    "nl": "Zacht rond brood uit de houtoven, belegd met vleeswaren, groenten of tonijn. De «uliata» heeft zwarte olijven in het deeg.",
+    "es": "Pan redondo y blando de horno de leña, relleno de embutidos, verduras o atún. La «uliata» lleva aceitunas negras en la masa.",
+    "fr": "Pain rond et moelleux cuit au feu de bois, garni de charcuterie, légumes ou thon. L'«uliata» a des olives noires dans la pâte."
+   },
+   "w": {
+    "it": "Pranzo veloce o cena in piazza",
+    "en": "Quick lunch or dinner in the square",
+    "de": "Schnelles Mittagessen oder Abendessen auf der Piazza",
+    "nl": "Snelle lunch of avondeten op het plein",
+    "es": "Almuerzo rápido o cena en la plaza",
+    "fr": "Déjeuner rapide ou dîner sur la place"
+   }
+  },
+  {
+   "id": "frisa",
+   "n": "Frisa",
+   "q": "frise salentine",
+   "towns": [
+    "Matino",
+    "Cutrofiano"
+   ],
+   "v": [],
+   "t": {
+    "it": "Pane d'orzo o di grano cotto due volte. Si bagna un attimo in acqua e si condisce con pomodoro, olio, sale e origano.",
+    "en": "Barley or wheat bread baked twice. Dip it briefly in water and top with tomato, olive oil, salt and oregano.",
+    "de": "Zweimal gebackenes Gersten- oder Weizenbrot. Kurz in Wasser tauchen, dann mit Tomate, Öl, Salz und Oregano belegen.",
+    "nl": "Tweemaal gebakken gerst- of tarwebrood. Even in water dopen en beleggen met tomaat, olijfolie, zout en oregano.",
+    "es": "Pan de cebada o trigo horneado dos veces. Se moja un momento en agua y se aliña con tomate, aceite, sal y orégano.",
+    "fr": "Pain d'orge ou de blé cuit deux fois. On le trempe un instant dans l'eau, puis tomate, huile, sel et origan."
+   },
+   "w": {
+    "it": "D'estate, anche in spiaggia",
+    "en": "In summer, even on the beach",
+    "de": "Im Sommer, auch am Strand",
+    "nl": "In de zomer, ook op het strand",
+    "es": "En verano, también en la playa",
+    "fr": "L'été, même à la plage"
+   }
+  },
+  {
+   "id": "pittule",
+   "n": "Pittule",
+   "q": "pittule",
+   "towns": [
+    "Specchia",
+    "Cutrofiano"
+   ],
+   "v": [],
+   "t": {
+    "it": "Palline di pasta lievitata fritte, semplici o con pomodoro, cavolfiore, baccalà o olive.",
+    "en": "Fried balls of leavened dough, plain or with tomato, cauliflower, salt cod or olives.",
+    "de": "Frittierte Hefeteigbällchen, natur oder mit Tomate, Blumenkohl, Stockfisch oder Oliven.",
+    "nl": "Gefrituurde balletjes gerezen deeg, naturel of met tomaat, bloemkool, stokvis of olijven.",
+    "es": "Bolitas de masa fermentada fritas, solas o con tomate, coliflor, bacalao o aceitunas.",
+    "fr": "Boulettes de pâte levée frites, nature ou avec tomate, chou-fleur, morue ou olives."
+   },
+   "w": {
+    "it": "San Martino, Immacolata e Natale; d'estate alle sagre",
+    "en": "St Martin's Day, 8 December and Christmas; at summer food festivals",
+    "de": "Martinstag, 8. Dezember und Weihnachten; im Sommer bei den Sagre",
+    "nl": "Sint-Maarten, 8 december en Kerst; in de zomer op de sagre",
+    "es": "San Martín, Inmaculada y Navidad; en verano en las sagre",
+    "fr": "Saint-Martin, 8 décembre et Noël ; l'été aux sagre"
+   }
+  },
+  {
+   "id": "ciceri",
+   "n": "Ciceri e tria",
+   "q": "trattoria cucina salentina",
+   "towns": [
+    "Lecce",
+    "Ugento"
+   ],
+   "v": [
+    [
+     "Alle Due Corti",
+     "Lecce",
+     "tra"
+    ]
+   ],
+   "t": {
+    "it": "Pasta fatta in casa con i ceci: una parte della pasta si lessa, l'altra si frigge e resta croccante.",
+    "en": "Homemade pasta with chickpeas: part of the pasta is boiled, the rest fried until crisp.",
+    "de": "Hausgemachte Pasta mit Kichererbsen: ein Teil gekocht, der Rest knusprig frittiert.",
+    "nl": "Zelfgemaakte pasta met kikkererwten: een deel gekookt, de rest krokant gefrituurd.",
+    "es": "Pasta casera con garbanzos: una parte se hierve y la otra se fríe y queda crujiente.",
+    "fr": "Pâtes maison aux pois chiches : une partie bouillie, l'autre frite et croustillante."
+   },
+   "w": {
+    "it": "Tutto l'anno; un tempo per San Giuseppe",
+    "en": "All year; traditionally for St Joseph's Day",
+    "de": "Das ganze Jahr; früher zum Josefstag",
+    "nl": "Het hele jaar; vroeger voor Sint-Jozef",
+    "es": "Todo el año; antes, por San José",
+    "fr": "Toute l'année ; autrefois pour la Saint-Joseph"
+   }
+  },
+  {
+   "id": "sagne",
+   "n": "Sagne 'ncannulate",
+   "q": "trattoria cucina salentina",
+   "towns": [
+    "Lecce",
+    "Zollino"
+   ],
+   "v": [],
+   "t": {
+    "it": "Lunghe strisce di pasta di semola, senza uova, arrotolate a spirale. Con sugo di pomodoro e ricotta forte o cacioricotta.",
+    "en": "Long strips of durum wheat pasta, no eggs, twisted into spirals. With tomato sauce and ricotta forte or cacioricotta.",
+    "de": "Lange, spiralförmig gedrehte Bänder aus Hartweizen, ohne Ei. Mit Tomatensoße und Ricotta forte oder Cacioricotta.",
+    "nl": "Lange spiraalvormige linten van harde tarwe, zonder ei. Met tomatensaus en ricotta forte of cacioricotta.",
+    "es": "Largas tiras de pasta de sémola, sin huevo, enrolladas en espiral. Con salsa de tomate y ricotta forte o cacioricotta.",
+    "fr": "Longs rubans de semoule, sans œufs, roulés en spirale. Avec sauce tomate et ricotta forte ou cacioricotta."
+   },
+   "w": {
+    "it": "La domenica e nei giorni di festa",
+    "en": "On Sundays and holidays",
+    "de": "Sonntags und an Festtagen",
+    "nl": "Op zondag en feestdagen",
+    "es": "Los domingos y días de fiesta",
+    "fr": "Le dimanche et les jours de fête"
+   }
+  },
+  {
+   "id": "fave",
+   "n": "Fave e cicorie",
+   "q": "trattoria cucina salentina",
+   "towns": [
+    "Lecce",
+    "Grecìa Salentina"
+   ],
+   "v": [],
+   "t": {
+    "it": "Purè di fave secche con cicoria selvatica lessata, olio nuovo e peperoncino: la cucina contadina.",
+    "en": "Dried fava bean purée with boiled wild chicory, new olive oil and chilli: peasant cooking.",
+    "de": "Püree aus getrockneten Ackerbohnen mit wilder Zichorie, frischem Öl und Chili: Bauernküche.",
+    "nl": "Puree van gedroogde tuinbonen met wilde cichorei, verse olijfolie en chili: boerenkeuken.",
+    "es": "Puré de habas secas con achicoria silvestre hervida, aceite nuevo y guindilla: cocina campesina.",
+    "fr": "Purée de fèves sèches avec chicorée sauvage, huile nouvelle et piment : la cuisine paysanne."
+   },
+   "w": {
+    "it": "Tutto l'anno, meglio in inverno",
+    "en": "All year, best in winter",
+    "de": "Das ganze Jahr, am besten im Winter",
+    "nl": "Het hele jaar, het best in de winter",
+    "es": "Todo el año, mejor en invierno",
+    "fr": "Toute l'année, meilleur en hiver"
+   }
+  },
+  {
+   "id": "turcinieddhi",
+   "n": "Turcinieddhi e carne alla brace",
+   "q": "braceria",
+   "towns": [
+    "Cutrofiano",
+    "Galatina"
+   ],
+   "v": [],
+   "t": {
+    "it": "Involtini di interiora d'agnello o capretto cotti alla brace. Le «bracerie» li cuociono al momento, con salsiccia e bombette.",
+    "en": "Rolls of lamb or kid offal grilled over embers. The «bracerie» grill them to order, with sausages and bombette.",
+    "de": "Röllchen aus Lamm- oder Zickleininnereien vom Grill. Die «Bracerie» grillen sie frisch, mit Würsten und Bombette.",
+    "nl": "Rolletjes van lams- of geitenorgaanvlees van de grill. De «bracerie» grillen ze vers, met worst en bombette.",
+    "es": "Rollitos de asaduras de cordero o cabrito a la brasa. Las «bracerie» los asan al momento, con salchicha y bombette.",
+    "fr": "Roulés d'abats d'agneau ou de chevreau grillés. Les «bracerie» les grillent à la commande, avec saucisses et bombette."
+   },
+   "w": {
+    "it": "La sera, e alle feste di paese",
+    "en": "In the evening, and at village feasts",
+    "de": "Abends und bei Dorffesten",
+    "nl": "'s Avonds, en op dorpsfeesten",
+    "es": "Por la noche y en las fiestas del pueblo",
+    "fr": "Le soir, et aux fêtes de village"
+   }
+  },
+  {
+   "id": "cavallo",
+   "n": "Pezzetti di cavallo",
+   "q": "pezzetti di cavallo",
+   "towns": [
+    "Lecce",
+    "Galatina"
+   ],
+   "v": [],
+   "t": {
+    "it": "Carne di cavallo cotta a lungo nel sugo piccante, nella pignata di terracotta.",
+    "en": "Horse meat slow-cooked in a spicy tomato sauce, in a terracotta pot.",
+    "de": "Pferdefleisch, lange in scharfer Tomatensoße im Tontopf geschmort.",
+    "nl": "Paardenvlees, lang gestoofd in pittige tomatensaus in een terracotta pot.",
+    "es": "Carne de caballo guisada lentamente en salsa picante, en olla de barro.",
+    "fr": "Viande de cheval mijotée longtemps en sauce tomate pimentée, dans une marmite en terre cuite."
+   },
+   "w": {
+    "it": "Tutto l'anno",
+    "en": "All year",
+    "de": "Das ganze Jahr",
+    "nl": "Het hele jaar",
+    "es": "Todo el año",
+    "fr": "Toute l'année"
+   }
+  },
+  {
+   "id": "polpo",
+   "n": "Polpo alla pignata",
+   "q": "ristorante pesce",
+   "towns": [
+    "Melendugno",
+    "Gallipoli"
+   ],
+   "v": [],
+   "t": {
+    "it": "Polpo cotto piano nella pignata con pomodoro, cipolla e peperoncino. A Melendugno ha la sua sagra.",
+    "en": "Octopus slowly cooked in a clay pot with tomato, onion and chilli. Melendugno has a festival for it.",
+    "de": "Oktopus, langsam im Tontopf mit Tomate, Zwiebel und Chili gegart. Melendugno feiert ihm ein Fest.",
+    "nl": "Octopus, langzaam gegaard in een aarden pot met tomaat, ui en chili. Melendugno heeft er een feest voor.",
+    "es": "Pulpo cocinado despacio en olla de barro con tomate, cebolla y guindilla. Melendugno le dedica una fiesta.",
+    "fr": "Poulpe cuit doucement en marmite avec tomate, oignon et piment. Melendugno lui consacre une fête."
+   },
+   "w": {
+    "it": "Tutto l'anno; la sagra a inizio agosto",
+    "en": "All year; the festival in early August",
+    "de": "Das ganze Jahr; das Fest Anfang August",
+    "nl": "Het hele jaar; het feest begin augustus",
+    "es": "Todo el año; la fiesta a principios de agosto",
+    "fr": "Toute l'année ; la fête début août"
+   }
+  },
+  {
+   "id": "scapece",
+   "n": "Scapece gallipolina",
+   "q": "scapece",
+   "towns": [
+    "Gallipoli"
+   ],
+   "v": [],
+   "t": {
+    "it": "Pesciolini fritti stesi a strati con pane grattugiato, aceto e zafferano, nei tini di legno.",
+    "en": "Small fried fish layered with breadcrumbs, vinegar and saffron in wooden tubs.",
+    "de": "Kleine frittierte Fische, in Holzbottichen mit Brotkrumen, Essig und Safran geschichtet.",
+    "nl": "Kleine gefrituurde visjes, in houten tobbes gelaagd met paneermeel, azijn en saffraan.",
+    "es": "Pescaditos fritos en capas con pan rallado, vinagre y azafrán, en tinas de madera.",
+    "fr": "Petits poissons frits disposés en couches avec chapelure, vinaigre et safran, dans des cuves en bois."
+   },
+   "w": {
+    "it": "Alle fiere e alle feste patronali",
+    "en": "At fairs and patron-saint feasts",
+    "de": "Auf Märkten und Patronatsfesten",
+    "nl": "Op markten en patroonsfeesten",
+    "es": "En ferias y fiestas patronales",
+    "fr": "Aux foires et fêtes patronales"
+   }
+  },
+  {
+   "id": "taieddha",
+   "n": "Taieddha",
+   "q": "ristorante cucina tipica",
+   "towns": [
+    "Gallipoli"
+   ],
+   "v": [],
+   "t": {
+    "it": "Riso, patate e cozze al forno a strati nella teglia, con pomodoro, cipolla e pecorino.",
+    "en": "Rice, potatoes and mussels baked in layers in a pan, with tomato, onion and pecorino.",
+    "de": "Reis, Kartoffeln und Miesmuscheln, in Schichten mit Tomate, Zwiebel und Pecorino überbacken.",
+    "nl": "Rijst, aardappel en mosselen, laagjes in de oven met tomaat, ui en pecorino.",
+    "es": "Arroz, patatas y mejillones al horno en capas, con tomate, cebolla y pecorino.",
+    "fr": "Riz, pommes de terre et moules en couches au four, avec tomate, oignon et pecorino."
+   },
+   "w": {
+    "it": "Il pranzo della domenica",
+    "en": "Sunday lunch",
+    "de": "Sonntagsessen",
+    "nl": "Zondagse lunch",
+    "es": "La comida del domingo",
+    "fr": "Le déjeuner du dimanche"
+   }
+  },
+  {
+   "id": "pitta",
+   "n": "Pitta di patate",
+   "q": "rosticceria pitta di patate",
+   "towns": [
+    "Cutrofiano",
+    "Lecce"
+   ],
+   "v": [],
+   "t": {
+    "it": "Impasto di patate cotto in teglia, ripieno di pomodoro, cipolla, olive e capperi.",
+    "en": "A potato dough baked in a pan, filled with tomato, onion, olives and capers.",
+    "de": "Kartoffelteig aus dem Blech, gefüllt mit Tomate, Zwiebel, Oliven und Kapern.",
+    "nl": "Aardappeldeeg uit de bakplaat, gevuld met tomaat, ui, olijven en kappertjes.",
+    "es": "Masa de patata al horno, rellena de tomate, cebolla, aceitunas y alcaparras.",
+    "fr": "Pâte de pommes de terre cuite au four, garnie de tomate, oignon, olives et câpres."
+   },
+   "w": {
+    "it": "Tutto l'anno, anche fredda",
+    "en": "All year, also cold",
+    "de": "Das ganze Jahr, auch kalt",
+    "nl": "Het hele jaar, ook koud",
+    "es": "Todo el año, también fría",
+    "fr": "Toute l'année, même froide"
+   }
+  },
+  {
+   "id": "caffe",
+   "n": "Caffè leccese",
+   "q": "bar caffè leccese",
+   "towns": [
+    "Lecce"
+   ],
+   "v": [
+    [
+     "Caffè Alvino",
+     "Lecce",
+     "caf"
+    ]
+   ],
+   "t": {
+    "it": "Espresso versato sul ghiaccio con latte di mandorla.",
+    "en": "Espresso poured over ice with almond milk.",
+    "de": "Espresso auf Eis mit Mandelmilch.",
+    "nl": "Espresso over ijs met amandelmelk.",
+    "es": "Espresso sobre hielo con leche de almendra.",
+    "fr": "Expresso versé sur des glaçons avec du lait d'amande."
+   },
+   "w": {
+    "it": "D'estate, a ogni ora",
+    "en": "In summer, at any time",
+    "de": "Im Sommer, zu jeder Stunde",
+    "nl": "In de zomer, op elk moment",
+    "es": "En verano, a cualquier hora",
+    "fr": "L'été, à toute heure"
+   }
+  },
+  {
+   "id": "burrata",
+   "n": "Burrata e formaggi",
+   "q": "caseificio",
+   "towns": [
+    "Cutrofiano",
+    "Galatina"
+   ],
+   "v": [],
+   "t": {
+    "it": "Burrata, stracciatella, mozzarella, cacioricotta e ricotta forte: da prendere la mattina al caseificio.",
+    "en": "Burrata, stracciatella, mozzarella, cacioricotta and ricotta forte: buy them in the morning at the dairy.",
+    "de": "Burrata, Stracciatella, Mozzarella, Cacioricotta und Ricotta forte: morgens frisch aus der Käserei.",
+    "nl": "Burrata, stracciatella, mozzarella, cacioricotta en ricotta forte: 's ochtends vers bij de kaasmakerij.",
+    "es": "Burrata, stracciatella, mozzarella, cacioricotta y ricotta forte: por la mañana en la quesería.",
+    "fr": "Burrata, stracciatella, mozzarella, cacioricotta et ricotta forte : le matin, à la fromagerie."
+   },
+   "w": {
+    "it": "La mattina, freschissimi",
+    "en": "In the morning, very fresh",
+    "de": "Morgens, ganz frisch",
+    "nl": "'s Ochtends, kakelvers",
+    "es": "Por la mañana, recién hechos",
+    "fr": "Le matin, tout frais"
+   }
+  },
+  {
+   "id": "dolci",
+   "n": "Dolci delle feste",
+   "q": "pasticceria dolci tipici salentini",
+   "towns": [
+    "Lecce",
+    "Galatina"
+   ],
+   "v": [],
+   "t": {
+    "it": "Cotognata, pasta di mandorla, mustazzoli al cioccolato, purceddhruzzi al miele e cupeta, il torrone di mandorle delle fiere.",
+    "en": "Quince paste, almond paste, chocolate-glazed mustazzoli, honey purceddhruzzi and cupeta, the almond brittle of the fairs.",
+    "de": "Quittenbrot, Mandelpaste, Mustazzoli mit Schokolade, Purceddhruzzi mit Honig und Cupeta, der Mandelkrokant der Jahrmärkte.",
+    "nl": "Kweepeerpasta, amandelspijs, mustazzoli met chocolade, purceddhruzzi met honing en cupeta, de amandelnoga van de kermis.",
+    "es": "Dulce de membrillo, mazapán, mustazzoli de chocolate, purceddhruzzi con miel y cupeta, el turrón de almendras de las ferias.",
+    "fr": "Pâte de coing, pâte d'amande, mustazzoli au chocolat, purceddhruzzi au miel et cupeta, le nougat d'amandes des foires."
+   },
+   "w": {
+    "it": "Natale, Pasqua e feste patronali",
+    "en": "Christmas, Easter and patron-saint feasts",
+    "de": "Weihnachten, Ostern und Patronatsfeste",
+    "nl": "Kerst, Pasen en patroonsfeesten",
+    "es": "Navidad, Pascua y fiestas patronales",
+    "fr": "Noël, Pâques et fêtes patronales"
+   }
+  },
+  {
+   "id": "vino",
+   "n": "Negroamaro, Primitivo e rosato",
+   "q": "cantina vini",
+   "towns": [
+    "Leverano",
+    "Salice Salentino",
+    "Copertino"
+   ],
+   "v": [],
+   "t": {
+    "it": "I rossi del Salento e un rosato fresco per l'estate. Molte cantine fanno degustazioni su prenotazione.",
+    "en": "Salento's reds and a fresh rosé for summer. Many wineries offer tastings by appointment.",
+    "de": "Die Rotweine des Salento und ein frischer Rosé für den Sommer. Viele Kellereien bieten Verkostungen nach Anmeldung.",
+    "nl": "De rode wijnen van de Salento en een frisse rosé voor de zomer. Veel wijnhuizen doen proeverijen op afspraak.",
+    "es": "Los tintos del Salento y un rosado fresco para el verano. Muchas bodegas hacen catas con reserva.",
+    "fr": "Les rouges du Salento et un rosé frais pour l'été. Beaucoup de caves proposent des dégustations sur réservation."
+   },
+   "w": {
+    "it": "A cena; vino novello a novembre",
+    "en": "With dinner; new wine in November",
+    "de": "Zum Abendessen; neuer Wein im November",
+    "nl": "Bij het diner; nieuwe wijn in november",
+    "es": "En la cena; vino novel en noviembre",
+    "fr": "Au dîner ; vin nouveau en novembre"
+   }
+  }
+ ]
+}
