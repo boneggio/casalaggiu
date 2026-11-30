@@ -25,7 +25,7 @@ const a = INDEX.indexOf("const CONFIG="), b = INDEX.indexOf("\nlet lang=");
 if (a < 0 || b < 0) throw new Error("index.html: blocco dati non trovato");
 if (!INDEX.includes("const META=")) { console.log("index.html senza META: pagine non generate"); process.exit(0); }
 const ctx = {}; vm.createContext(ctx);
-vm.runInContext(INDEX.slice(a, b) + ";this.D={T,GUIDE,EVENTS,NIGHT,META,GP,GPT,SEA_T,AIR_T,LANGS,PLACES,ITM}", ctx);
+vm.runInContext(INDEX.slice(a, b) + ";this.D={T,GUIDE,EVENTS,NIGHT,META,GP,GPT,SEA_T,AIR_T,LANGS,PLACES,ITM,GPD:typeof GPD===\"undefined\"?null:GPD}", ctx);
 const { T, GUIDE, NIGHT, META, GP, GPT, SEA_T, AIR_T, LANGS, PLACES, ITM } = ctx.D;
 const EVENTS = [...ctx.D.EVENTS].sort((a, b) => (a.o || 13) - (b.o || 13)); // in ordine di calendario
 const LS = LANGS.map(x => x[0]);
@@ -61,9 +61,10 @@ function prefill(h, l, D, PG) {
   const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const LP = c => c === "it" ? "/" : "/" + c + "/", gu = k => LP(l) + GP[k][l][0] + "/";
   const cut = h.indexOf("const CONFIG="); let head = h.slice(0, cut); const rest = h.slice(cut);
-  head = head.replace(/<div class="gplinks(?: gtop)?" data-gp="([a-z,]+)">[\s\S]*?<\/div>(\s*<p class="note gdesc">[\s\S]*?<\/p>)?/g, (m, ks) => {
+  head = head.replace(/<div class="gplinks(?: gtop)?(?: gbig)?" data-gp="([a-z,]+)">[\s\S]*?<\/div>(\s*<p class="note gdesc">[\s\S]*?<\/p>)?/g, (m, ks) => {
     const K = ks.split(",");
-    const a = m.slice(0, m.indexOf(">") + 1) + K.map(k => `<a href="${gu(k)}">${esc(GP[k][l][1])} →</a>`).join("") + `</div>`;
+    const o = m.slice(0, m.indexOf(">") + 1), big = o.includes("gbig") && D.GPD;
+    const a = o + K.map(k => big ? `<a href="${gu(k)}"><b>${esc(GP[k][l][1])} →</b><span>${esc(D.GPD[k][l] || D.GPD[k].it)}</span></a>` : `<a href="${gu(k)}">${esc(GP[k][l][1])} →</a>`).join("") + `</div>`;
     const d = K.length > 1 && m.includes("gdesc") ? `\n    <p class="note gdesc">${K.map(k => esc((PG.pages[k][l] || PG.pages[k].it).desc)).join(" ")}</p>` : "";
     return a + d;
   });
@@ -189,8 +190,8 @@ function body(k, l) {
   }
   if (k === "town") {
     return `<h2>${esc(tt(l, "tab_town"))}</h2><div class="cards">${byKm(GUIDE.town).map(i => card(l, i)).join("")}</div>`
-      + `<h2>${esc(tt(l, "tab_food"))}</h2><div class="cards">${GUIDE.food.map(i => card(l, { ...i, km: undefined, noKm: true }, `<span class="chip land">${esc(tt(l, "tab_food"))}</span>`)).join("")}</div>`
-      + (GP.food ? `<p style="margin-top:18px"><a class="btn sun" href="${gpPath("food", l)}">${esc(GP.food[l][1])} →</a></p>` : "");
+      + (GP.food ? `<h2>${esc(tt(l, "tab_food"))}</h2><p class="intro-s">${esc((PG.pages.food[l] || PG.pages.food.it).desc)}</p><p style="margin-top:14px"><a class="btn sun" href="${gpPath("food", l)}">${esc(GP.food[l][1])} →</a></p>`
+        : `<h2>${esc(tt(l, "tab_food"))}</h2><div class="cards">${GUIDE.food.map(i => card(l, { ...i, km: undefined, noKm: true }, `<span class="chip land">${esc(tt(l, "tab_food"))}</span>`)).join("")}</div>`);
   }
   if (k === "food") {
     const U = CU.L[l], gm = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
