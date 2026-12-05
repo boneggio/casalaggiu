@@ -1,0 +1,243 @@
+{
+ "_nota": "Pagina Cutrofiano (GP.cutro): testi L, luoghi V (q = ricerca Google Maps), testo ceramica CER, scorciatoie SH. Generata da tools/build.mjs.",
+ "L": {
+  "it": {
+   "see": "Cosa vedere",
+   "cer": "La ceramica di Cutrofiano",
+   "cer_b": "Botteghe di ceramica sulla mappa",
+   "ev": "Feste ed eventi in paese",
+   "ev_note": "Le date cambiano ogni anno: controlla il programma del Comune.",
+   "eat": "Mangiare, comprare, servizi",
+   "dist": "Da Cutrofiano in auto",
+   "map": "Mappa",
+   "all": "Tutte le distanze sulla mappa"
+  },
+  "en": {
+   "see": "What to see",
+   "cer": "Cutrofiano pottery",
+   "cer_b": "Pottery workshops on the map",
+   "ev": "Feasts and events in town",
+   "ev_note": "Dates change every year: check the town's programme.",
+   "eat": "Eating, shopping, services",
+   "dist": "From Cutrofiano by car",
+   "map": "Map",
+   "all": "All distances on the map"
+  },
+  "de": {
+   "see": "Sehenswertes",
+   "cer": "Die Keramik von Cutrofiano",
+   "cer_b": "Keramikwerkstätten auf der Karte",
+   "ev": "Feste und Veranstaltungen im Ort",
+   "ev_note": "Die Termine ändern sich jedes Jahr: bitte das Programm der Gemeinde prüfen.",
+   "eat": "Essen, Einkaufen, Service",
+   "dist": "Von Cutrofiano mit dem Auto",
+   "map": "Karte",
+   "all": "Alle Entfernungen auf der Karte"
+  },
+  "nl": {
+   "see": "Wat te zien",
+   "cer": "Het keramiek van Cutrofiano",
+   "cer_b": "Keramiekateliers op de kaart",
+   "ev": "Feesten en evenementen in het dorp",
+   "ev_note": "De data veranderen elk jaar: kijk het programma van de gemeente na.",
+   "eat": "Eten, winkelen, voorzieningen",
+   "dist": "Vanuit Cutrofiano met de auto",
+   "map": "Kaart",
+   "all": "Alle afstanden op de kaart"
+  },
+  "es": {
+   "see": "Qué ver",
+   "cer": "La cerámica de Cutrofiano",
+   "cer_b": "Talleres de cerámica en el mapa",
+   "ev": "Fiestas y eventos en el pueblo",
+   "ev_note": "Las fechas cambian cada año: consulta el programa del municipio.",
+   "eat": "Comer, comprar, servicios",
+   "dist": "Desde Cutrofiano en coche",
+   "map": "Mapa",
+   "all": "Todas las distancias en el mapa"
+  },
+  "fr": {
+   "see": "À voir",
+   "cer": "La céramique de Cutrofiano",
+   "cer_b": "Ateliers de céramique sur la carte",
+   "ev": "Fêtes et événements au village",
+   "ev_note": "Les dates changent chaque année : consultez le programme de la commune.",
+   "eat": "Manger, acheter, services",
+   "dist": "Depuis Cutrofiano en voiture",
+   "map": "Carte",
+   "all": "Toutes les distances sur la carte"
+  }
+ },
+ "V": [
+  {
+   "n": "Museo comunale della Ceramica",
+   "q": "Museo comunale della Ceramica Cutrofiano",
+   "t": {
+    "it": "Fondato nel 1985: reperti messapici e romani, gli attrezzi dei figuli, maioliche dipinte del Seicento–Ottocento e una grande raccolta di fischietti in terracotta.",
+    "en": "Founded in 1985: Messapian and Roman finds, the potters' tools, painted majolica from the 1600s–1800s and a large collection of terracotta whistles.",
+    "de": "1985 gegründet: messapische und römische Funde, die Werkzeuge der Töpfer, bemalte Majolika aus dem 17.–19. Jahrhundert und eine große Sammlung von Terrakotta-Pfeifen.",
+    "nl": "Opgericht in 1985: Messapische en Romeinse vondsten, het gereedschap van de pottenbakkers, beschilderde majolica uit de 17e–19e eeuw en een grote collectie terracotta fluitjes.",
+    "es": "Fundado en 1985: hallazgos mesapios y romanos, las herramientas de los alfareros, mayólicas pintadas de los siglos XVII–XIX y una gran colección de silbatos de terracota.",
+    "fr": "Fondé en 1985 : vestiges messapiens et romains, outils des potiers, majoliques peintes du XVIIe au XIXe siècle et une grande collection de sifflets en terre cuite."
+   }
+  },
+  {
+   "n": "Chiesa Madre · Santa Maria della Neve",
+   "q": "Chiesa Madre Santa Maria della Neve Cutrofiano",
+   "t": {
+    "it": "Ricostruita nell'Ottocento, conserva gli altari barocchi della chiesa più antica e una tela attribuita a Francesco Solimena.",
+    "en": "Rebuilt in the 1800s, it keeps the baroque altars of the older church and a painting attributed to Francesco Solimena.",
+    "de": "Im 19. Jahrhundert neu errichtet, mit den Barockaltären der älteren Kirche und einem Gemälde, das Francesco Solimena zugeschrieben wird.",
+    "nl": "Herbouwd in de 19e eeuw, met de barokke altaren van de oudere kerk en een schilderij toegeschreven aan Francesco Solimena.",
+    "es": "Reconstruida en el siglo XIX, conserva los altares barrocos de la iglesia antigua y un lienzo atribuido a Francesco Solimena.",
+    "fr": "Reconstruite au XIXe siècle, elle garde les autels baroques de l'ancienne église et une toile attribuée à Francesco Solimena."
+   }
+  },
+  {
+   "n": "Chiesa dell'Immacolata",
+   "q": "Chiesa dell'Immacolata Cutrofiano",
+   "t": {
+    "it": "Chiesa settecentesca a pianta ottagonale con la facciata ricca di sculture, voluta dai maestri ceramisti del paese.",
+    "en": "An 18th-century church with an octagonal plan and a richly sculpted façade, built at the wish of the town's master potters.",
+    "de": "Kirche aus dem 18. Jahrhundert mit achteckigem Grundriss und reich verzierter Fassade, gestiftet von den Keramikmeistern des Ortes.",
+    "nl": "18e-eeuwse kerk met een achthoekig grondplan en een rijk versierde gevel, gebouwd op wens van de pottenbakkers van het dorp.",
+    "es": "Iglesia del siglo XVIII de planta octogonal y fachada rica en esculturas, querida por los maestros ceramistas del pueblo.",
+    "fr": "Église du XVIIIe siècle à plan octogonal et à la façade richement sculptée, voulue par les maîtres céramistes du village."
+   }
+  },
+  {
+   "n": "Palazzo Filomarini",
+   "q": "Palazzo Filomarini Cutrofiano",
+   "t": {
+    "it": "Il «Palazzo della Principessa», nato da un antico castello di cui resta una torre. Ospita mostre ed eventi, anche durante la Mostra della Ceramica.",
+    "en": "The «Princess's Palace», built from an old castle of which one tower remains. It hosts exhibitions and events, including during the Ceramics Fair.",
+    "de": "Der «Palast der Prinzessin», aus einer alten Burg entstanden, von der ein Turm erhalten ist. Hier finden Ausstellungen und Veranstaltungen statt, auch zur Keramikmesse.",
+    "nl": "Het «Paleis van de Prinses», ontstaan uit een oud kasteel waarvan één toren over is. Er zijn tentoonstellingen en evenementen, ook tijdens de Keramiekbeurs.",
+    "es": "El «Palacio de la Princesa», nacido de un antiguo castillo del que queda una torre. Acoge exposiciones y eventos, también durante la Muestra de Cerámica.",
+    "fr": "Le «Palais de la Princesse», né d'un ancien château dont il reste une tour. Il accueille expositions et événements, notamment pendant la Foire de la céramique."
+   }
+  },
+  {
+   "n": "Cripta di San Giovanni Battista",
+   "q": "Cripta San Giovanni Battista Cutrofiano",
+   "t": {
+    "it": "A circa 1 km dal paese: piccola cripta scavata nella roccia, legata ai monaci basiliani, con una necropoli medievale e un frantoio sotterraneo vicino.",
+    "en": "About 1 km from town: a small rock-cut crypt linked to Basilian monks, with a medieval necropolis and an underground olive mill nearby.",
+    "de": "Etwa 1 km vom Ort: kleine Felskrypta der Basilianermönche, in der Nähe eine mittelalterliche Nekropole und eine unterirdische Ölmühle.",
+    "nl": "Op ongeveer 1 km van het dorp: kleine rotscrypte van de Basiliaanse monniken, met vlakbij een middeleeuwse necropolis en een ondergrondse oliemolen.",
+    "es": "A 1 km del pueblo: pequeña cripta excavada en la roca, ligada a los monjes basilianos, con una necrópolis medieval y un molino subterráneo cerca.",
+    "fr": "À environ 1 km du village : petite crypte creusée dans la roche, liée aux moines basiliens, avec une nécropole médiévale et un moulin souterrain tout près."
+   }
+  },
+  {
+   "n": "Parco dei Fossili",
+   "q": "Parco dei Fossili Cutrofiano",
+   "t": {
+    "it": "Una vecchia cava d'argilla in contrada Lustrelle, verso Aradeo, dove si vedono gli strati di fossili marini di quando qui c'era il mare.",
+    "en": "An old clay quarry in the Lustrelle area, towards Aradeo, showing layers of marine fossils from when the sea covered this land.",
+    "de": "Eine alte Tongrube im Gebiet Lustrelle, Richtung Aradeo, mit Schichten von Meeresfossilien aus der Zeit, als hier Meer war.",
+    "nl": "Een oude kleigroeve in de wijk Lustrelle, richting Aradeo, met lagen zeefossielen uit de tijd dat hier zee was.",
+    "es": "Una antigua cantera de arcilla en la zona de Lustrelle, hacia Aradeo, con estratos de fósiles marinos de cuando aquí había mar.",
+    "fr": "Une ancienne carrière d'argile au lieu-dit Lustrelle, vers Aradeo, où l'on voit les couches de fossiles marins de l'époque où la mer couvrait la région."
+   }
+  }
+ ],
+ "CER": {
+  "it": "Il nome stesso del paese parla di vasi: per tradizione viene dal greco «kutra», il vaso. Qui l'argilla affiora quasi in superficie e da secoli i figuli la lavorano al tornio. A metà Settecento il catasto contava 31 botteghe; ancora oggi si fanno brocche, piatti, capase e i famosi fischietti in terracotta, un tempo regalo degli innamorati. Ogni agosto, da oltre cinquant'anni, la Mostra della Ceramica riempie il centro storico di bancarelle e vasai al lavoro.",
+  "en": "The town's very name speaks of pots: tradition says it comes from the Greek «kutra», a vase. Here clay lies close to the surface, and potters have shaped it on the wheel for centuries. In the mid-1700s the land register counted 31 workshops; today they still make jugs, plates, large jars and the famous terracotta whistles, once a lovers' gift. Every August, for more than fifty years, the Ceramics Fair fills the old town with stalls and potters at work.",
+  "de": "Schon der Name des Ortes erzählt von Gefäßen: Er soll vom griechischen «kutra», Vase, kommen. Der Ton liegt hier fast an der Oberfläche, und seit Jahrhunderten formen ihn die Töpfer auf der Scheibe. Mitte des 18. Jahrhunderts zählte das Kataster 31 Werkstätten; noch heute entstehen Krüge, Teller, große Tonkrüge und die berühmten Terrakotta-Pfeifen, einst ein Geschenk unter Verliebten. Jeden August füllt die Keramikmesse seit über fünfzig Jahren die Altstadt mit Ständen und Töpfern bei der Arbeit.",
+  "nl": "De naam van het dorp zelf gaat over potten: volgens de overlevering komt hij van het Griekse «kutra», vaas. De klei ligt hier vlak onder de oppervlakte en al eeuwen vormen pottenbakkers hem op de draaischijf. Halverwege de 18e eeuw telde het kadaster 31 werkplaatsen; nog steeds maken ze kruiken, borden, grote voorraadpotten en de beroemde terracotta fluitjes, vroeger een geschenk tussen geliefden. Elke augustus vult de Keramiekbeurs al meer dan vijftig jaar het oude centrum met kraampjes en werkende pottenbakkers.",
+  "es": "El propio nombre del pueblo habla de vasijas: según la tradición viene del griego «kutra», vaso. Aquí la arcilla aflora casi en la superficie y desde hace siglos los alfareros la trabajan en el torno. A mediados del siglo XVIII el catastro contaba 31 talleres; aún hoy se hacen jarras, platos, grandes tinajas y los famosos silbatos de terracota, antiguo regalo de enamorados. Cada agosto, desde hace más de cincuenta años, la Muestra de Cerámica llena el casco antiguo de puestos y alfareros trabajando.",
+  "fr": "Le nom même du village parle de vases : selon la tradition il vient du grec «kutra», le vase. Ici l'argile affleure presque en surface et, depuis des siècles, les potiers la travaillent au tour. Au milieu du XVIIIe siècle, le cadastre comptait 31 ateliers ; on y fait encore cruches, assiettes, grandes jarres et les fameux sifflets en terre cuite, autrefois cadeau des amoureux. Chaque mois d'août, depuis plus de cinquante ans, la Foire de la céramique remplit le centre historique d'étals et de potiers au travail."
+ },
+ "SH": [
+  [
+   "Pasticceria Cutrofiano",
+   {
+    "it": "Pasticcerie e bar",
+    "en": "Pastry shops and cafés",
+    "de": "Konditoreien und Bars",
+    "nl": "Banketbakkers en bars",
+    "es": "Pastelerías y bares",
+    "fr": "Pâtisseries et bars"
+   }
+  ],
+  [
+   "Ristorante trattoria Cutrofiano",
+   {
+    "it": "Trattorie e ristoranti",
+    "en": "Trattorias and restaurants",
+    "de": "Trattorien und Restaurants",
+    "nl": "Trattoria's en restaurants",
+    "es": "Trattorias y restaurantes",
+    "fr": "Trattorias et restaurants"
+   }
+  ],
+  [
+   "Pizzeria Cutrofiano",
+   {
+    "it": "Pizzerie",
+    "en": "Pizzerias",
+    "de": "Pizzerien",
+    "nl": "Pizzeria's",
+    "es": "Pizzerías",
+    "fr": "Pizzerias"
+   }
+  ],
+  [
+   "Braceria Cutrofiano",
+   {
+    "it": "Bracerie (carne alla brace)",
+    "en": "Grill houses (bracerie)",
+    "de": "Grillstuben (Bracerie)",
+    "nl": "Grillrestaurants (bracerie)",
+    "es": "Asadores (bracerie)",
+    "fr": "Grills (bracerie)"
+   }
+  ],
+  [
+   "Panificio Cutrofiano",
+   {
+    "it": "Forni e panifici",
+    "en": "Bakeries",
+    "de": "Bäckereien",
+    "nl": "Bakkerijen",
+    "es": "Panaderías",
+    "fr": "Boulangeries"
+   }
+  ],
+  [
+   "Frantoio olio Cutrofiano",
+   {
+    "it": "Olio d'oliva dai frantoi",
+    "en": "Olive oil from local mills",
+    "de": "Olivenöl aus den Mühlen",
+    "nl": "Olijfolie van de molens",
+    "es": "Aceite de los molinos",
+    "fr": "Huile d'olive des moulins"
+   }
+  ],
+  [
+   "Supermercato Cutrofiano",
+   {
+    "it": "Supermercati",
+    "en": "Supermarkets",
+    "de": "Supermärkte",
+    "nl": "Supermarkten",
+    "es": "Supermercados",
+    "fr": "Supermarchés"
+   }
+  ],
+  [
+   "Farmacia Cutrofiano",
+   {
+    "it": "Farmacia",
+    "en": "Pharmacy",
+    "de": "Apotheke",
+    "nl": "Apotheek",
+    "es": "Farmacia",
+    "fr": "Pharmacie"
+   }
+  ]
+ ]
+}
