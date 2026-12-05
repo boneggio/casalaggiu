@@ -47,6 +47,8 @@ let SE = { L: {}, S: [] }; try { SE = JSON.parse(rd("tools/sera.json")); } catch
 const seraBy = (slug) => SE.S.find((x) => x.slug === slug);
 // cucina salentina (tools/cucina.json): piatti tipici, dove assaggiarli, locali storici
 let CU = { L: {}, D: [] }; try { CU = JSON.parse(rd("tools/cucina.json")); } catch (e) { /* nessuna pagina cucina */ }
+// pagina Cutrofiano (tools/cutrofiano.json)
+let CT = null; try { CT = JSON.parse(rd("tools/cutrofiano.json")); } catch (e) { /* nessuna pagina Cutrofiano */ }
 const seraPath = (s, l) => `${l === "it" ? "/" : `/${l}/`}${GP.events[l][0]}/${s.slug}/`;
 
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -166,6 +168,7 @@ function card(l, i, top, beach) {
   const u = wiki(i.lk, l);
   return `<article class="card"><div class="row">${top ?? `<span class="chip ${i.c || "land"}">${esc(tt(l, i.c === "adri" ? "adri" : i.c === "ionio" ? "ionio" : "land"))}</span>`}<span class="km">${esc(km)}</span></div>`
     + `<h3>${sp ? `<a href="${spPath(sp, l)}">${esc(i.n)}</a>` : esc(i.n)}</h3><p>${esc(loc(i.d, l))}</p>`
+    + (i.n === "Cutrofiano" && GP.cutro ? `<a class="more" href="${gpPath("cutro", l)}">${esc(GP.cutro[l][1])} →</a>` : "")
     + (sp ? `<a class="more" href="${spPath(sp, l)}">${esc({ it: "Scheda della spiaggia", en: "Beach guide", de: "Strandinfos", nl: "Strandinfo", es: "Ficha de la playa", fr: "Fiche de la plage" }[l])} →</a>`
       : (i.p && seraBy(i.p) ? `<a class="more" href="${seraPath(seraBy(i.p), l)}">${esc(SE.L[l].card.replace("{n}", seraBy(i.p).n))} →</a>` : "")
         + (u ? `<a class="more" href="${esc(u)}" target="_blank" rel="noopener">${esc(PG.common[l].more)} ↗</a>` : "")) + `</article>`;
@@ -199,6 +202,16 @@ function body(k, l) {
       + (GP.food ? `<h2>${esc(tt(l, "tab_food"))}</h2><p class="intro-s">${esc((PG.pages.food[l] || PG.pages.food.it).desc)}</p><p style="margin-top:14px"><a class="btn sun" href="${gpPath("food", l)}">${esc(GP.food[l][1])} →</a></p>`
         : `<h2>${esc(tt(l, "tab_food"))}</h2><div class="cards">${GUIDE.food.map(i => card(l, { ...i, km: undefined, noKm: true }, `<span class="chip land">${esc(tt(l, "tab_food"))}</span>`)).join("")}</div>`);
   }
+  if (k === "cutro" && CT) {
+    const U = CT.L[l], gm = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+    const ev = EVENTS.filter((e) => e.km === 0 && (e.o || 13) < 13);
+    const near = [...PLACES].filter((p) => p.min > 0).sort((a, b) => a.min - b.min).slice(0, 14);
+    return `<h2>${esc(U.see)}</h2><div class="cards">${CT.V.map((v) => `<article class="card"><h3>${esc(v.n)}</h3><p>${esc(loc(v.t, l))}</p><a class="more" href="${gm(v.q)}" target="_blank" rel="noopener">${esc(U.map)} ↗</a></article>`).join("")}</div>`
+      + `<h2>${esc(U.cer)}</h2><p style="max-width:760px">${esc(loc(CT.CER, l))}</p><p style="margin-top:14px"><a class="btn ghost" href="${gm("ceramiche artigianali Cutrofiano")}" target="_blank" rel="noopener">${esc(U.cer_b)} ↗</a></p>`
+      + `<h2>${esc(U.ev)}</h2><p class="note">${esc(U.ev_note)}</p><div class="cards">${ev.map((i) => card(l, { ...i, c: "land", noKm: true, lk: undefined }, `<span class="when">${esc(loc(i.w, l))}</span>`)).join("")}</div>`
+      + `<h2>${esc(U.eat)}</h2><div class="gp">${CT.SH.map(([q, t]) => `<a href="${gm(q)}" target="_blank" rel="noopener">${esc(loc(t, l))} ↗</a>`).join("")}${GP.food ? `<a href="${gpPath("food", l)}">${esc(GP.food[l][1])} →</a>` : ""}</div>`
+      + `<h2>${esc(U.dist)}</h2><table class="facts"><tbody>${near.map((p) => `<tr><th scope="row">${esc(p.n)}</th><td>${p.min} min · ${p.km} km</td></tr>`).join("")}</tbody></table><p style="margin-top:14px"><a class="btn ghost" href="${home(l)}#mappa">${esc(U.all)} →</a></p>`;
+  }
   if (k === "food") {
     const U = CU.L[l], gm = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
     const dish = (d) => `<article class="card dish" id="${d.id}"><div class="row"><span class="chip land">${esc(tt(l, "tab_food"))}</span></div><h3>${esc(d.n)}</h3><p>${esc(loc(d.t, l))}</p>`
@@ -223,7 +236,7 @@ function page(k, l) {
   const P = PG.pages[k][l], C = PG.common[l], url = SITE + gpPath(k, l);
   const alt = LS.map(x => `<link rel="alternate" hreflang="${x}" href="${SITE}${gpPath(k, x)}">`).join("\n")
     + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${gpPath(k, "it")}">`;
-  const items = k === "beach" ? allBeach() : k === "town" ? GUIDE.town : k === "events" ? EVENTS : k === "food" ? CU.D : [];
+  const items = k === "beach" ? allBeach() : k === "town" ? GUIDE.town : k === "events" ? EVENTS : k === "food" ? CU.D : k === "cutro" && CT ? CT.V : [];
   const ld = [{
     "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Casalaggiù", item: SITE + home(l) },
@@ -256,7 +269,7 @@ ${alt}
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<style>${CSS}.dish{scroll-margin-top:80px}.dish .wh{margin:8px 0 0;font-size:15px}.dish .tp{color:var(--muted);font-size:14px}</style>
+<style>${CSS}.facts{max-width:560px}.facts th{text-align:left;font-weight:600}.facts td{text-align:right;font-family:var(--f-mono)}.dish{scroll-margin-top:80px}.dish .wh{margin:8px 0 0;font-size:15px}.dish .tp{color:var(--muted);font-size:14px}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">${brand.replace('href="#top"', `href="${home(l)}"`)}<nav class="langs" aria-label="Language">${langs}</nav></div></header>
