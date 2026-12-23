@@ -47,6 +47,9 @@ let SE = { L: {}, S: [] }; try { SE = JSON.parse(rd("tools/sera.json")); } catch
 const seraBy = (slug) => SE.S.find((x) => x.slug === slug);
 // cucina salentina (tools/cucina.json): piatti tipici, dove assaggiarli, locali storici
 let CU = { L: {}, D: [] }; try { CU = JSON.parse(rd("tools/cucina.json")); } catch (e) { /* nessuna pagina cucina */ }
+// domande frequenti (tools/faq.json)
+let FQ = null; try { FQ = JSON.parse(rd("tools/faq.json")); } catch (e) { /* nessuna pagina FAQ */ }
+const faqLink = (k, l) => !k ? "" : k[0] === "#" ? home(l) + k : GP[k] ? gpPath(k, l) : "";
 // pagina Cutrofiano (tools/cutrofiano.json)
 let CT = null; try { CT = JSON.parse(rd("tools/cutrofiano.json")); } catch (e) { /* nessuna pagina Cutrofiano */ }
 const seraPath = (s, l) => `${l === "it" ? "/" : `/${l}/`}${GP.events[l][0]}/${s.slug}/`;
@@ -224,6 +227,12 @@ function body(k, l) {
       + `<h2 id="sagre">${esc(U.sagre)}</h2><p class="note">${esc(U.sagre_sub)}</p><div class="cards">${SG.map((i) => card(l, { ...i, c: "land" }, `<span class="when">${esc(loc(i.w, l))}</span>`)).join("")}</div>`
       + `<p style="margin-top:18px"><a class="btn ghost" href="${gpPath("events", l)}">${esc(U.all_ev)} →</a></p>`;
   }
+  if (k === "faq" && FQ) {
+    const U = FQ.L[l] || FQ.L.it;
+    return FQ.Q.map((x) => { const h = faqLink(x.link, l), nm = x.link && x.link[0] !== "#" && GP[x.link] ? GP[x.link][l][1] : U.more;
+      return `<section class="faq" id="${x.id}"><h2>${esc(loc(x.q, l))}</h2><p>${esc(loc(x.a, l))}</p>${h ? `<p class="go"><a href="${h}">${esc(nm)} →</a></p>` : ""}</section>`; }).join("")
+      + `<p class="note" style="margin-top:22px">${esc(U.ask)} <a href="${home(l)}#prenota">${esc(PG.common[l].cta_b)} →</a></p>`;
+  }
   if (k === "events") {
     return `<h2>${esc(tt(l, "ev_title"))}</h2><p class="note">${esc(tt(l, "ev_sub"))}</p><div class="cards">${EVENTS.map(i => card(l, { ...i, c: "land" }, `<span class="when">${esc(loc(i.w, l))}</span>`)).join("")}</div>`
       + `<h2>${esc(tt(l, "nt_title"))}</h2><p class="note">${esc(tt(l, "nt_sub"))}</p><div class="cards">${NIGHT.map(i => card(l, { ...i, noKm: i.km === 0 })).join("")}</div>`
@@ -242,6 +251,7 @@ function page(k, l) {
       { "@type": "ListItem", position: 1, name: "Casalaggiù", item: SITE + home(l) },
       { "@type": "ListItem", position: 2, name: P.h1, item: url }]
   }];
+  if (k === "faq" && FQ) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: l, mainEntity: FQ.Q.map((x) => ({ "@type": "Question", name: loc(x.q, l), acceptedAnswer: { "@type": "Answer", text: loc(x.a, l) } })) });
   if (items.length) ld.push({ "@context": "https://schema.org", "@type": "ItemList", name: P.h1, itemListElement: items.map((i, n) => ({ "@type": "ListItem", position: n + 1, name: i.n })) });
   const langs = LS.map(x => `<a href="${gpPath(k, x)}" hreflang="${x}" lang="${x}" aria-current="${x === l}" data-l="${x}">${x.toUpperCase()}</a>`).join("");
   const others = KEYS.filter(x => x !== k).map(x => `<a href="${gpPath(x, l)}">${esc(GP[x][l][1])} →</a>`).join("");
@@ -269,7 +279,7 @@ ${alt}
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<style>${CSS}.facts{max-width:560px}.facts th{text-align:left;font-weight:600}.facts td{text-align:right;font-family:var(--f-mono)}.dish{scroll-margin-top:80px}.dish .wh{margin:8px 0 0;font-size:15px}.dish .tp{color:var(--muted);font-size:14px}</style>
+<style>${CSS}.facts{max-width:560px}.facts th{text-align:left;font-weight:600}.facts td{text-align:right;font-family:var(--f-mono)}.dish{scroll-margin-top:80px}.dish .wh{margin:8px 0 0;font-size:15px}.dish .tp{color:var(--muted);font-size:14px}.faq{max-width:760px;scroll-margin-top:80px;border-top:1px solid var(--line);padding-top:6px}.faq h2{font-size:21px;margin:18px 0 6px}.faq p{margin:0 0 8px}.faq .go a{font-weight:600}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">${brand.replace('href="#top"', `href="${home(l)}"`)}<nav class="langs" aria-label="Language">${langs}</nav></div></header>
@@ -278,7 +288,7 @@ ${alt}
 <p class="eyebrow">${esc(C.guide)}</p>
 <h1>${esc(P.h1)}</h1>
 <div class="intro">${P.intro.map(p => `<p>${esc(p)}</p>`).join("")}</div>
-${k === "sea" ? "" : `<p class="note">${esc(C.dist)}</p>`}
+${k === "sea" || k === "faq" ? "" : `<p class="note">${esc(C.dist)}</p>`}
 ${body(k, l)}
 <section class="cta"><img src="/img/21-panorama-terrazza.webp" alt="Casalaggiù · Cutrofiano" loading="lazy" width="1200" height="800"><div><h2>${esc(C.cta_t)}</h2><p>${esc(C.cta_x)}</p><a class="btn sun" href="${home(l)}#prenota">${esc(C.cta_b)}</a><a class="btn ghost" href="${home(l)}#casa">${esc(C.cta_h)}</a></div></section>
 <h2>${esc(C.other)}</h2>
