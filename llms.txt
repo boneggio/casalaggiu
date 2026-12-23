@@ -1,0 +1,29 @@
+# Casalaggiù
+
+> Casalaggiù (also written "Casa laggiù" or "Casa laggiu'") is a holiday home for up to 4 guests in the old town of Cutrofiano (province of Lecce, Apulia, Italy), in the middle of Salento, halfway between the Ionian Sea and the Adriatic. Official site in Italian, English, German, Dutch, Spanish and French. Bookings are requested directly on the site.
+
+Key facts:
+- Address: Via Roma 13, 73020 Cutrofiano (LE), Puglia, Italy. Coordinates 40.1263, 18.2026.
+- Registered tourist rental (locazione turistica). National code CIN IT075026C200122953, regional code CIS LE07502691000075450.
+- Whole house: double bedroom with balcony, mezzanine, 1 bathroom, living room with kitchen, panoramic roof terrace. Up to 4 guests.
+- Fibre Wi-Fi, air conditioning, washing machine. Small pets welcome (cleaning surcharge). No smoking indoors.
+- Self check-in from 16:00, check-out by 10:00. Minimum stay 2 nights, longer in some periods.
+- By car from Cutrofiano: Galatina 5 min, nearest Ionian sea (Santa Maria al Bagno) about 20 min, Gallipoli 25 min, Lecce 30 min, Otranto 30 min, Porto Cesareo 40 min, Santa Maria di Leuca 45 min. Brindisi airport about 1 hour, Bari about 2 hours.
+- Local tip: the wind decides which sea to choose. Wind from north or east: go to the Ionian coast. Wind from south or west: go to the Adriatic coast.
+
+## Main pages
+- [Home (Italian)](https://casalaggiu.it/): the house, photos, booking calendar, map of beaches with driving times
+- [Home (English)](https://casalaggiu.it/en/)
+- [FAQ (English)](https://casalaggiu.it/en/faq/): short answers about the house, the sea, pets, check-in, getting there, booking
+- [Domande frequenti (Italiano)](https://casalaggiu.it/domande-frequenti/)
+
+## Salento guide (English; every page also exists in IT, DE, NL, ES, FR)
+- [Salento beaches](https://casalaggiu.it/en/salento-beaches/): beaches on both coasts with driving times from the house and webcams
+- [Which sea with which wind](https://casalaggiu.it/en/salento-sea-wind/): live wind and the trick to choose between Ionian and Adriatic
+- [Salento food](https://casalaggiu.it/en/salento-food/): typical dishes, where to eat them, food festivals (sagre)
+- [Cutrofiano](https://casalaggiu.it/en/cutrofiano-salento/): the pottery town, what to see, feasts, distances
+- [Villages and flavours](https://casalaggiu.it/en/salento-towns-food/): towns to visit around Salento
+- [Events and nights out](https://casalaggiu.it/en/salento-events/): Notte della Taranta, patron saint feasts, evenings in seaside towns
+
+## Optional
+- [Sitemap](https://casalaggiu.it/sitemap.xml)
