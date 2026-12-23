@@ -42,14 +42,23 @@ jobs:
         run: |
           git config user.name "casalaggiu-bot"
           git config user.email "casalaggiu-bot@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Nessuna modifica"; echo "nuovo=0" >> "$GITHUB_OUTPUT"
-          else
-            git commit -m "Pagine generate in automatico"
-            git push
-            echo "nuovo=1" >> "$GITHUB_OUTPUT"
-          fi
+          # se nel frattempo arriva un altro salvataggio, riparte da quello (fino a 3 volte)
+          for i in 1 2 3; do
+            git add -A
+            if git diff --cached --quiet; then
+              echo "Nessuna modifica"; echo "nuovo=0" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            git commit -q -m "Pagine generate in automatico"
+            if git push; then
+              echo "nuovo=1" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            echo "Nel frattempo è arrivato un altro salvataggio: rigenero partendo da quello"
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python tools/webp.py .
+            node tools/build.mjs
+          done
+          exit 1
       - name: Pubblica su GitHub Pages
         if: steps.salva.outputs.nuovo == '1'
         env:
